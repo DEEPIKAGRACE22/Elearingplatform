@@ -1,0 +1,71 @@
+<section class="hero">
+  <div class="hero-overlay">
+    <h1>Multilingual E-Learning Academy</h1>
+    <p>Master high-demand skills with expert-led courses in programming, design, data and business.</p>
+
+    <div class="hero-search">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search Courses</mat-label>
+        <input matInput [(ngModel)]="searchTerm" placeholder="Angular, Data Science, UI Design" />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+      <button mat-flat-button color="primary" (click)="searchCourses()">Explore Courses</button>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <article>
+    <h2>20,000+</h2>
+    <p>Courses</p>
+  </article>
+  <article>
+    <h2>3M+</h2>
+    <p>Students</p>
+  </article>
+  <article>
+    <h2>850+</h2>
+    <p>Expert Instructors</p>
+  </article>
+</section>
+
+<section class="featured">
+  <div class="section-head">
+    <h2>Featured Courses</h2>
+    <a mat-button routerLink="/courses">View all</a>
+  </div>
+
+  <div class="card-grid">
+    <mat-card class="course-card" *ngFor="let course of featuredCourses" [appHighlightTrending]="course.trending">
+      <img mat-card-image [src]="course.image" [alt]="course.title" />
+      <mat-card-content>
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.category }} • {{ course.level }}</p>
+        <p class="meta">{{ getInstructorName(course.instructorId) }} • ⭐ {{ course.rating }}</p>
+      </mat-card-content>
+      <mat-card-actions>
+          <button mat-stroked-button color="primary" [routerLink]="['/courses', course.id]">View</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</section>
+
+<section class="promo">
+  <div>
+    <h2>Learn at your pace, from anywhere</h2>
+    <p>Stream classes, download resources, and build practical projects with certificates recognized by industry.</p>
+  </div>
+  <button mat-raised-button color="accent" routerLink="/register">Start Free Registration</button>
+</section>
+
+<section class="instructor" *ngIf="spotlightInstructor as teacher">
+  <img [src]="teacher.photo" [alt]="teacher.name" />
+  <div>
+    <h2>Instructor Highlight</h2>
+    <h3>{{ teacher.name }}</h3>
+    <p>{{ teacher.expertise }}</p>
+    <p>{{ teacher.bio }}</p>
+  </div>
+</section>
+
+<footer class="footer">© 2026 LearnSphere Academy. All rights reserved.</footer>

@@ -1,0 +1,17 @@
+<mat-toolbar class="nav-shell">
+  <a routerLink="/home" class="brand">
+    <mat-icon>school</mat-icon>
+    <span>LearnSphere</span>
+  </a>
+
+  <div class="spacer"></div>
+
+  <nav class="links">
+    <a mat-button routerLink="/home" routerLinkActive="active-link">Home</a>
+    <a mat-button routerLink="/courses" routerLinkActive="active-link">Courses</a>
+    <a mat-button routerLink="/dashboard" routerLinkActive="active-link">Dashboard</a>
+    <a mat-button *ngIf="!isLoggedIn" routerLink="/login" routerLinkActive="active-link">Login</a>
+    <a mat-button *ngIf="!isLoggedIn" routerLink="/register" routerLinkActive="active-link">Register</a>
+    <button mat-flat-button color="primary" *ngIf="isLoggedIn" (click)="logout()">Logout</button>
+  </nav>
+</mat-toolbar>

@@ -1,0 +1,101 @@
+<section class="detail" *ngIf="isLoading">
+  <mat-card>
+    <h2>Loading course details...</h2>
+    <p>Fetching course information, syllabus, instructor profile, and progress data.</p>
+  </mat-card>
+</section>
+
+<section class="detail" *ngIf="!isLoading && loadError">
+  <mat-card>
+    <h2>Course Unavailable</h2>
+    <p>{{ loadError }}</p>
+    <button mat-stroked-button color="primary" [routerLink]="['/courses']">Back to Courses</button>
+  </mat-card>
+</section>
+
+<section class="detail" *ngIf="!isLoading && course">
+  <img class="banner" [src]="course.image" [alt]="course.title" />
+
+  <mat-card>
+    <h1>{{ course.title }}</h1>
+    <p class="subtitle">{{ course.category }} • {{ course.level }}</p>
+    <p><strong>Duration:</strong> {{ course.duration }}</p>
+    <p>{{ course.description }}</p>
+    <p class="rating">Rating: ⭐ {{ course.rating }} | Price: ${{ course.price }}</p>
+
+    <div class="actions">
+      <button
+        mat-flat-button
+        color="primary"
+        (click)="startEnrollment()"
+        [disabled]="isSubmittingEnrollment"
+      >
+        {{ isEnrolled ? 'Go to Dashboard' : 'Enroll in Course' }}
+      </button>
+      <button mat-stroked-button color="primary" [routerLink]="['/courses']">Back to Courses</button>
+    </div>
+
+    <p class="error" *ngIf="enrollError">{{ enrollError }}</p>
+  </mat-card>
+
+  <mat-card>
+    <h2>What Will Be Taught</h2>
+    <p>Core concepts and practical skills covered in this course:</p>
+    <ul>
+      <li *ngFor="let item of courseContent">{{ item }}</li>
+    </ul>
+  </mat-card>
+
+  <mat-card>
+    <h2>Your Course Progress</h2>
+    <ng-container *ngIf="isCheckingEnrollment">
+      <p>Checking your enrollment progress...</p>
+    </ng-container>
+
+    <ng-container *ngIf="!isCheckingEnrollment && userProgress !== null">
+      <p><strong>Completion:</strong> {{ userProgress }}%</p>
+      <mat-progress-bar mode="determinate" [value]="userProgress"></mat-progress-bar>
+      <p *ngIf="enrolledDate"><strong>Enrolled On:</strong> {{ enrolledDate }}</p>
+    </ng-container>
+
+    <ng-container *ngIf="!isCheckingEnrollment && userProgress === null">
+      <p><strong>Completion:</strong> 0%</p>
+      <mat-progress-bar mode="determinate" [value]="0"></mat-progress-bar>
+      <p>You are not enrolled in this course yet.</p>
+    </ng-container>
+  </mat-card>
+
+  <mat-card *ngIf="instructor" class="instructor-box">
+    <h2>Instructor</h2>
+    <div class="instructor-content">
+      <img [src]="instructor.photo" [alt]="instructor.name" />
+      <div>
+        <h3>{{ instructor.name }}</h3>
+        <p>{{ instructor.expertise }}</p>
+        <p>{{ instructor.bio }}</p>
+        <p><strong>Instructor-Led Duration:</strong> {{ instructorLedDuration }}</p>
+      </div>
+    </div>
+  </mat-card>
+
+  <mat-card>
+    <h2>Course Modules and Topics</h2>
+    <mat-accordion>
+      <mat-expansion-panel *ngFor="let module of modules; trackBy: trackByModuleTitle">
+        <mat-expansion-panel-header>
+          <mat-panel-title>{{ module.title }}</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <ul class="module-topics">
+          <li *ngFor="let topic of module.topics">{{ topic }}</li>
+        </ul>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    <h2 class="syllabus-title">Course Syllabus</h2>
+    <ul>
+      <li *ngFor="let item of syllabus">{{ item }}</li>
+    </ul>
+    <mat-divider></mat-divider>
+  </mat-card>
+</section>

@@ -1,0 +1,40 @@
+<section class="dashboard">
+  <mat-card>
+    <h1>Student Dashboard</h1>
+    <p>Track your enrolled courses and current learning progress.</p>
+
+    <table mat-table [dataSource]="rows" class="mat-elevation-z1">
+      <ng-container matColumnDef="course">
+        <th mat-header-cell *matHeaderCellDef>Course</th>
+        <td mat-cell *matCellDef="let row">{{ row.course }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="instructor">
+        <th mat-header-cell *matHeaderCellDef>Instructor</th>
+        <td mat-cell *matCellDef="let row">{{ row.instructor }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="progress">
+        <th mat-header-cell *matHeaderCellDef>Progress</th>
+        <td mat-cell *matCellDef="let row">
+          <mat-progress-bar mode="determinate" [value]="row.progress"></mat-progress-bar>
+          <span>{{ row.progress }}%</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef>Action</th>
+        <td mat-cell *matCellDef="let row">
+          <button mat-stroked-button color="primary" [routerLink]="['/course', row.courseId]">
+            Continue Learning
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+
+    <p class="empty" *ngIf="rows.length === 0">No enrolled courses yet. Enroll from the course page to see progress here.</p>
+  </mat-card>
+</section>

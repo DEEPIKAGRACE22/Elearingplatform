@@ -1,0 +1,38 @@
+.dashboard {
+  margin: 1.5rem 0;
+}
+
+mat-card {
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+
+table {
+  width: 100%;
+  margin-top: 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+td span {
+  display: inline-block;
+  margin-top: 0.3rem;
+  color: #475569;
+  font-size: 0.85rem;
+}
+
+td button {
+  white-space: nowrap;
+}
+
+.empty {
+  margin-top: 1rem;
+  color: #64748b;
+}
+
+@media (max-width: 768px) {
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}

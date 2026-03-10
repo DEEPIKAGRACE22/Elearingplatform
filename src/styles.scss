@@ -1,0 +1,66 @@
+
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+:root {
+  --primary: #4f46e5;
+  --secondary: #06b6d4;
+  --accent: #f59e0b;
+  --background: #f8fafc;
+  --text: #1f2937;
+}
+
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Manrope,
+    density: 0,
+  ));
+}
+
+body {
+  color-scheme: light;
+
+  background:
+    radial-gradient(circle at 10% -10%, rgba(79, 70, 229, 0.15), transparent 40%),
+    radial-gradient(circle at 100% 0%, rgba(6, 182, 212, 0.18), transparent 35%),
+    var(--background);
+  color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  margin: 0;
+  height: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Sora', sans-serif;
+  margin-top: 0;
+}
+
+.trending-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #111827;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+}
+
+.snack-error {
+  --mdc-snackbar-container-color: #dc2626;
+  --mat-mdc-snack-bar-button-color: #fff;
+  --mdc-snackbar-supporting-text-color: #fff;
+}

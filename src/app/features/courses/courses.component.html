@@ -1,0 +1,61 @@
+<section class="courses-shell">
+  <header>
+    <h1>Course Catalog</h1>
+    <p>Browse expertly curated courses and enroll in minutes.</p>
+  </header>
+
+  <div class="filters">
+    <mat-form-field appearance="outline">
+      <mat-label>Search</mat-label>
+      <input matInput [(ngModel)]="searchTerm" placeholder="Search by title or keyword" />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Category</mat-label>
+      <mat-select [(ngModel)]="selectedCategory">
+        <mat-option *ngFor="let cat of categories" [value]="cat">{{ cat }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Difficulty</mat-label>
+      <mat-select [(ngModel)]="selectedLevel">
+        <mat-option *ngFor="let level of levels" [value]="level">{{ level }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Duration</mat-label>
+      <mat-select [(ngModel)]="selectedDuration">
+        <mat-option *ngFor="let duration of durations" [value]="duration">{{ duration }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Price</mat-label>
+      <mat-select [(ngModel)]="selectedPrice">
+        <mat-option *ngFor="let price of prices" [value]="price">{{ price }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="grid">
+    <mat-card
+      class="course-card"
+      *ngFor="let course of courses | courseFilter: searchTerm : selectedCategory : selectedLevel : selectedDuration : selectedPrice"
+      [appHighlightTrending]="course.trending"
+    >
+      <img mat-card-image [src]="course.image" [alt]="course.title" />
+      <mat-card-content>
+        <h2>{{ course.title }}</h2>
+        <p>{{ course.category }} • {{ course.level }} • {{ course.duration }}</p>
+        <p class="rating">⭐ {{ course.rating }} | {{ getInstructorName(course.instructorId) }}</p>
+        <p class="price">${{ course.price }}</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-stroked-button color="primary" [routerLink]="['/courses', course.id]">View & Enroll</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</section>
